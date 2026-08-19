@@ -1,0 +1,227 @@
+[8/19/2026 10:19 PM] ✨️: <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You ❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #2e0854, #120024);
+      overflow: hidden;
+      color: #fff;
+    }
+
+    /* Floating background hearts */
+    .heart-bg {
+      position: absolute;
+      color: rgba(255, 105, 180, 0.4);
+      font-size: 20px;
+      pointer-events: none;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) scale(0.6) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.4) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Card container */
+    .card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 24px;
+      padding: 40px 30px;
+      width: 90%;
+      max-width: 440px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 105, 180, 0.2);
+      z-index: 10;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .pulsing-heart {
+      font-size: 55px;
+      display: inline-block;
+      cursor: pointer;
+      animation: pulse 1.4s infinite;
+      user-select: none;
+      transition: transform 0.2s ease;
+    }
+
+    .pulsing-heart:active {
+      transform: scale(1.3);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin: 15px 0 10px;
+      letter-spacing: 0.5px;
+      background: linear-gradient(45deg, #ff8da1, #ffc3a0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #e0d0f5;
+      margin-bottom: 25px;
+      line-height: 1.4;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #ff4b72, #ff758c);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 75, 114, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(255, 75, 114, 0.6);
+    }
+
+    /* Secret message section */
+    .message-box {
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      display: none;
+      animation: fadeIn 0.8s forwards;
+    }
+
+    .message-box p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #f7e8ff;
+      margin-bottom: 12px;
+    }
+
+    .signature {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #ff9ebb;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Card Component -->
+  <div class="card">
+    <div class="pulsing-heart" id="heartIcon">💖</div>
+    <h1>Hey, My Favorite Person</h1>
+    <p class="subtitle">Every day with you is my new favorite adventure.</p>
+    
+    <button class="btn" id="openBtn">Open Your Note 💌</button>
+
+    <div class="message-box" id="messageBox">
+      <p>
+        I just wanted to remind you how much you mean to me. Thank you for making me laugh, supporting me, and being the sweetest part of my life.
+      </p>
+      <p class="signature">Forever yours ❤️</p>
+    </div>
+  </div>
+[8/19/2026 10:19 PM] ✨️: <script>
+    // Reveal message and launch heart explosion
+    const openBtn = document.getElementById('openBtn');
+    const messageBox = document.getElementById('messageBox');
+    const heartIcon = document.getElementById('heartIcon');
+
+    openBtn.addEventListener('click', () => {
+      messageBox.style.display = 'block';
+      openBtn.style.display = 'none';
+      createExplosion(25);
+    });
+
+    heartIcon.addEventListener('click', () => {
+      createExplosion(15);
+    });
+
+    // Continuous subtle background floating hearts
+    function createBackgroundHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart-bg';
+      heart.innerText = ['❤️', '💖', '✨', '💕', '🌸'][Math.floor(Math.random() * 5)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 4 + Math.random() * 4 + 's';
+      heart.style.fontSize = 14 + Math.random() * 18 + 'px';
+      
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }
+
+    setInterval(createBackgroundHeart, 450);
+
+    // Heart burst on click
+    function createExplosion(count) {
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart-bg';
+        heart.innerText = ['💖', '💕', '❤️', '💝'][Math.floor(Math.random() * 4)];
+        heart.style.left = '50vw';
+        heart.style.top = '50vh';
+        heart.style.transform = translate(${(Math.random() - 0.5) * 300}px, ${(Math.random() - 0.5) * 300}px);
+        heart.style.transition = 'all 1s ease-out';
+        heart.style.animation = 'none';
+
+        document.body.appendChild(heart);
+
+        requestAnimationFrame(() => {
+          heart.style.opacity = '0';
+          heart.style.transform = translate(${(Math.random() - 0.5) * 600}px, ${(Math.random() - 0.5) * 600}px) scale(${1 + Math.random() * 1.5});
+        });
+
+        setTimeout(() => heart.remove(), 1000);
+      }
+    }
+  </script>
+</body>
+</html>
